@@ -10,18 +10,12 @@ import { useTranslation } from 'react-i18next';
 
 import Error404 from "./Error404.jsx";
 import Home from './Home.jsx';
-import Projects from './Projects.jsx';
-import ICMon from "./projects/ICMon.jsx";
-import ReCHor from "./projects/ReCHor.jsx";
 
 const SUPPORTED_LANGUAGES = ['en', 'fr'];
 
 const pages = {
     'error404': Error404,
     '': Home,
-    'projects': Projects,
-    'projects/icmon': ICMon,
-    'projects/rechor': ReCHor,
 };
 
 function GeneralRouter() {

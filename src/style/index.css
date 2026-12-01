@@ -27,7 +27,7 @@ body::before {
   height: 100%;
   pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(0, 0, 0, 0.15) 2px, transparent 2.5px);
+    radial-gradient(circle, rgba(0, 0, 0, 0.08) 2px, transparent 2.5px);
   background-size: 30px 30px;
   background-repeat: repeat;
   background-attachment: fixed;

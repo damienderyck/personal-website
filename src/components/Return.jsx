@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../style/Return.css';
 
-const LANG_CODES = ['en', 'es', 'fr', 'de', 'it', 'pt'];
+const LANG_CODES = ['en', 'fr'];
 
 function Return() {
     const navigate = useNavigate();
