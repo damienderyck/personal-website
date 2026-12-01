@@ -20,7 +20,7 @@ jobs:
           node-version: 18   # ou 20 si ton projet utilise une version plus récente
 
       - name: 📥 Install dependencies
-        run: pnpm ci
+        run: pnpm install --frozen-lockfile
 
       - name: 🏗️ Build project
         run: pnpm run build
