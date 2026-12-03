@@ -1,43 +1,43 @@
-name: 🚀 Deploy website on push
+name: Deploy website on push
 
 on:
   push:
     branches:
-      - main   # déploie à chaque push sur la branche main
+      - main
 
 jobs:
   web-deploy:
-    name: 🎉 Deploy to Infomaniak
+    name: Deploy to Infomaniak
     runs-on: ubuntu-latest
 
     steps:
-      - name: 📦 Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: 📦 Setup pnpm
+      - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 10 # Match your local pnpm version (check with `pnpm -v`)
+          version: 10
 
-      - name: ⚙️ Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 18
           cache: 'pnpm'
 
-      - name: 📥 Install dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: 🏗️ Build project
+      - name: Build project
         run: pnpm run build
 
-      - name: 📂 Deploy to Infomaniak via FTP
+      - name: Deploy to Infomaniak via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
-          server: 8r863e.ftp.infomaniak.com   # ton vrai hôte FTP
+          server: 8r863e.ftp.infomaniak.com
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          local-dir: dist/                    # dossier local généré par Vite
-          server-dir: /sites/damienderyck.com/dist/   # dossier cible sur Infomaniak
+          local-dir: dist/
+          server-dir: /sites/damienderyck.com/dist/
           log-level: minimal
